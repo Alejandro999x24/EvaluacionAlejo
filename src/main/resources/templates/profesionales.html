@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Profesionales - Centro de Citas</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>Profesionales</h1>
+    <nav>
+        <a th:href="@{/index}">Inicio</a>
+        <a th:href="@{/servicios}">Servicios</a>
+        <a th:href="@{/profesionales}">Profesionales</a>
+        <a th:href="@{/citas}">Citas</a>
+        <a th:href="@{/perfil}">Perfil</a>
+        <a class="btn secondary" th:href="@{/logout}">Cerrar sesión</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="grid">
+
+        <!-- 🔹 Iteración de profesionales -->
+        <article class="card pro" th:each="prof : ${profesionales}">
+           <h3 th:text="${prof.nombre}">Nombre Profesional</h3>
+            <p class="muted">
+                Especialidad:
+                <span th:text="${prof.especialidad}">Especialidad</span>
+            </p>
+            <p>
+                Horario disponible:
+                <span th:text="${#temporals.format(prof.horarioDisponible, 'yyyy-MM-dd HH:mm')}">Horario</span>
+            </p>
+            <a class="btn" th:href="@{/citas}">Agendar</a>
+        </article>
+
+        <!-- 🔹 Si no hay profesionales -->
+        <p th:if="${#lists.isEmpty(profesionales)}" class="muted">
+            No hay profesionales registrados actualmente.
+        </p>
+
+    </section>
+</main>
+
+<footer class="footer">© 2025 Centro de Citas</footer>
+</body>
+</html>

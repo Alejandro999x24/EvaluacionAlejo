@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Centro de Citas</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>Iniciar Sesión</h1>
+    <nav>
+ 
+        <a th:href="@{/registro}">Registrarse</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section id="form" class="card formcard">
+        <h2>Accede a tu cuenta</h2>
+
+        <form th:action="@{/login/verificar}" method="post">
+            <label>Email:
+                <input type="email" name="email" placeholder="Tu correo electrónico" required>
+            </label>
+
+            <label>Contraseña:
+                <input type="password" name="password" placeholder="Tu contraseña" required>
+            </label>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Iniciar sesión</button>
+                <a class="btn secondary" th:href="@{/registro}">Crear cuenta</a>
+            </div>
+        </form>
+
+        <p th:if="${error}" class="error" th:text="${error}"></p>
+    </section>
+</main>
+
+<footer class="footer">© 2025 Centro de Citas</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse - Centro de Citas</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>Registrarse</h1>
+    <nav>
+ 
+        <a th:href="@{/login}">Iniciar Sesión</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section id="form" class="card formcard">
+        <h2>Crear cuenta</h2>
+
+        <form th:action="@{/registro/guardar}" th:object="${usuario}" method="post">
+            <label>Nombre:
+                <input type="text" th:field="*{nombre}" placeholder="Tu nombre completo" required>
+            </label>
+
+            <label>Email:
+                <input type="email" th:field="*{email}" placeholder="Correo electrónico" required>
+            </label>
+
+            <label>Contraseña:
+                <input type="password" th:field="*{password}" placeholder="Contraseña" required>
+            </label>
+
+            <label>Teléfono:
+                <input type="text" th:field="*{telefono}" placeholder="Número de contacto">
+            </label>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Registrarme</button>
+                <a class="btn secondary" th:href="@{/login}">Ya tengo cuenta</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="footer">© 2025 Centro de Citas</footer>
+</body>
+</html>

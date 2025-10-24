@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Citas</title>
+	<link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+	<header class="topbar">
+		<h1>Citas</h1>
+		<nav>
+			<a th:href="@{/index}">Inicio</a>
+			<a th:href="@{/servicios}">Servicios</a>
+			<a th:href="@{/profesionales}">Profesionales</a>
+			<a th:href="@{/citas}">Citas</a>
+			<a th:href="@{/perfil}">Perfil</a>
+		</nav>
+	</header>
+
+	<main class="container">
+
+
+		<section>
+			<h2>Lista de citas</h2>
+			<table class="table">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Fecha / Hora</th>
+						<th>Servicio</th>
+						<th>Usuario</th>
+						<th>Profesional</th>
+						<th>Estado</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="cita : ${citas}">
+						<td th:text="${cita.id}"></td>
+						<td th:text="${#temporals.format(cita.fechaHora, 'yyyy-MM-dd HH:mm')}"></td>
+						<td th:text="${cita.servicio.nombre}"></td>
+						<td th:text="${cita.usuario.nombre}"></td>
+						<td th:text="${cita.profesional.especialidad}"></td>
+						<td th:text="${cita.estado}"></td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<section id="form" class="card formcard">
+			<h2>Agendar nueva cita</h2>
+
+			<form th:action="@{/citas/guardar}" th:object="${cita}" method="post">
+
+
+
+				<label>Servicio
+					<select th:field="*{servicio.id}" required>
+						<option value="">-- seleccionar --</option>
+						<option th:each="s : ${servicios}" th:value="${s.id}" th:text="${s.nombre}"></option>
+					</select>
+				</label>
+
+
+				<label>Profesional
+					<select th:field="*{profesional.id}" required>
+						<option value="">-- seleccionar --</option>
+						<option th:each="p : ${profesionales}" th:value="${p.id}" th:text="${p.nombre}"></option>
+
+					</select>
+				</label>
+
+				<label>Fecha y hora
+					<input type="datetime-local" th:field="*{fechaHora}" required>
+				</label>
+
+				<label>Estado
+					<select th:field="*{estado}">
+						<option value="pendiente">Pendiente</option>
+						<option value="confirmada">Confirmada</option>
+						<option value="cancelada">Cancelada</option>
+					</select>
+				</label>
+
+				<div class="form-actions">
+					<button class="btn" type="submit">Guardar</button>
+					<a class="btn secondary" th:href="@{/citas}">Cancelar</a>
+				</div>
+			</form>
+
+
+		</section>
+	</main>
+
+	<footer class="footer">© 2025 Centro de Citas</footer>
+</body>
+
+</html>

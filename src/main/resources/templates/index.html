@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Bienvenido - Centro de Citas</title>
+	<link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+	<header class="topbar">
+		<h1>Centro de Citas</h1>
+		<nav>
+			<a th:href="@{/index}">Inicio</a>
+			<a th:href="@{/servicios}">Servicios</a>
+			<a th:href="@{/profesionales}">Profesionales</a>
+			<a th:href="@{/citas}">Citas</a>
+			<a th:href="@{/perfil}">Perfil</a>
+			<a class="btn secondary" th:href="@{/logout}">Cerrar sesión</a>
+		</nav>
+	</header>
+
+	<main class="container">
+		<section class="card center">
+			<h2 th:if="${usuario != null}" th:text="'¡Bienvenido, ' + ${usuario.nombre} + '!'">¡Bienvenido!</h2>
+			<p th:if="${usuario != null}">
+				Gracias por usar nuestro sistema de citas. Desde aquí puedes gestionar tus servicios, revisar tus citas
+				y consultar a nuestros profesionales.
+			</p>
+
+			<p th:if="${usuario == null}">
+				Bienvenido al Centro de Citas. <a th:href="@{/login}">Inicia sesión</a> o <a th:href="@{/registro}">regístrate</a>
+				para comenzar.
+			</p>
+
+			<div class="actions" th:if="${usuario != null}">
+				<a class="btn" th:href="@{/citas}">Agendar una cita</a>
+				<a class="btn secondary" th:href="@{/servicios}">Ver servicios</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">© 2025 Centro de Citas</footer>
+</body>
+</html>

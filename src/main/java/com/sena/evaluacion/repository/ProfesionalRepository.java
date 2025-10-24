@@ -1,0 +1,7 @@
+package com.sena.evaluacion.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.sena.evaluacion.model.Profesional;
+
+public interface ProfesionalRepository extends JpaRepository<Profesional, Integer> {
+}
